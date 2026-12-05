@@ -51,9 +51,11 @@ PRODUCT_COPY_FILES += \
 # Dex-pre-opt exclusions
 $(call add-product-dex-preopt-module-config,MotoSignatureApp,disable)
 
+$(call soong_config_set_bool, MOTOROLA_FACE, HAS_ARCSOFT_FACE_UNLOCK, true)
+
 # Face probe (ships the ArcSoft SDK, no face engine to front)
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.face-arcprobe.motorola
+    android.hardware.biometrics.face-service.motorola
 
 # Fingerprint
 PRODUCT_PACKAGES += \
